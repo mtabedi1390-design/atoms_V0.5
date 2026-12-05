@@ -23,4 +23,4 @@ The release date and DOI are intentionally not fabricated. Add the date only whe
 6. Add the DOI to CITATION.cff, README, and release notes.
 7. Cite the exact release DOI, not a mutable main branch URL.
 
-Once metadata and DOI are confirmed, provide both the preferred human-readable citation and a BibTeX entry. Until then, cite the source repository and exact release tag without inventing bibliographic fields.
+The author and software metadata are now confirmed in `CITATION.cff`. After a tagged release, add its actual release date and verify the corresponding Zenodo record before adding a DOI. Until a DOI exists, cite the software by author, title, version, and repository URL; do not imply that an archival DOI has been issued.
