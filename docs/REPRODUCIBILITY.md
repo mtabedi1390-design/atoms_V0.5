@@ -19,7 +19,7 @@ A numerical result is interpretable only when its model, inputs, computational s
 
 ## Proposed JSON Schema
 
-The machine-readable draft is in ../schemas/experiment-manifest.schema.json. It is an external schema proposal, not a claim that the current UI or API produces such records.
+The machine-readable draft is in https://github.com/mtabedi1390-design/atoms_V0.5/blob/main/schemas/experiment-manifest.schema.json. It is an external schema proposal, not a claim that the current UI or API produces such records.
 
 ## Scientific interpretation
 
