@@ -4,7 +4,7 @@ ATOMS is a browser-based computational atomic-physics laboratory connecting anal
 
 ## Start here
 
-- [Project README](../README.md) — project identity, capabilities, evidence, installation, and repository map.
+- [Project README](https://github.com/mtabedi1390-design/atoms_V0.5/blob/main/README.md) — project identity, capabilities, evidence, installation, and repository map.
 - [User guide](USER_GUIDE.md) — operating the laboratory.
 - [Scientific scope](SCIENTIFIC_SCOPE.md) — supported Hamiltonians, methods, and explicit exclusions.
 - [Architecture](ARCHITECTURE.md) — software and computational layers.
@@ -24,4 +24,4 @@ The current documented release is v0.7.2. It includes one-electron Schrödinger 
 
 ## Project governance
 
-See the [roadmap](../ROADMAP.md), [documentation governance](DOCUMENTATION_GOVERNANCE.md), [citation workflow](RELEASE_CITATION.md), and [visual asset capture plan](VISUAL_ASSETS.md). The root project license and formal citation metadata remain pending explicit maintainer confirmation.
+See the [roadmap](ROADMAP.md), [documentation governance](DOCUMENTATION_GOVERNANCE.md), [citation workflow](RELEASE_CITATION.md), and [visual asset capture plan](VISUAL_ASSETS.md). The root project license and formal citation metadata remain pending explicit maintainer confirmation.
