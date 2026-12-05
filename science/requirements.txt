@@ -2,6 +2,6 @@
 # Installed optionally into a local virtualenv via scripts/setup_python_backend.sh.
 pyscf==2.15.1
 basis-set-exchange==0.12
-numpy==2.4.6
+numpy==2.5.5
 scipy==1.17.1
 h5py==3.16.0
