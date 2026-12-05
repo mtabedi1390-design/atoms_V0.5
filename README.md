@@ -32,6 +32,7 @@ A research-oriented, browser-based environment for computational atomic physics 
 <br/>
 
 [**Launch laboratory**](https://atoms-atomic-physics-lab.onrender.com/) ·
+[**Hugging Face Space**](https://huggingface.co/spaces/Mosesstaff/atoms-quantum-lab) ·
 [**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) ·
 [**Documentation**](docs/) ·
 [**Release history**](CHANGELOG.md)
