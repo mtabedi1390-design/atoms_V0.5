@@ -62,7 +62,7 @@ function resolvePythonExe(): string | null {
       const out = execFileSync(exe, [CORR_SCRIPT], {
         input: JSON.stringify({ action: "capabilities" }),
         encoding: "utf8",
-        timeout: 15000,
+        timeout: 90000,
       });
       const parsed = JSON.parse(out) as CorrelationCapabilitiesResponse;
       if (parsed.available) return exe;
@@ -81,7 +81,7 @@ function createNodeSubprocessCorrelationTransport(pythonExe: string): Correlatio
       const out = execFileSync(pythonExe, [CORR_SCRIPT], {
         input: JSON.stringify({ action: "capabilities" }),
         encoding: "utf8",
-        timeout: 15000,
+        timeout: 90000,
       });
       return JSON.parse(out) as CorrelationCapabilitiesResponse;
     },
