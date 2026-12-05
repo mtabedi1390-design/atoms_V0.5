@@ -22,6 +22,10 @@ A research-oriented, browser-based environment for computational atomic physics 
 <br/>
 
 [![Release](https://img.shields.io/badge/release-v0.7.2-2563eb?style=for-the-badge)](https://github.com/mtabedi1390-design/atoms_V0.5)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Quality Gates](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/quality.yml)
+[![Coverage](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/coverage.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/coverage.yml)
+[![Documentation](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/docs.yml)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL2-black?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
@@ -34,7 +38,8 @@ A research-oriented, browser-based environment for computational atomic physics 
 [**Launch laboratory**](https://atoms-atomic-physics-lab.onrender.com/) ·
 [**Hugging Face Space**](https://huggingface.co/spaces/Mosesstaff/atoms-quantum-lab) ·
 [**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) ·
-[**Documentation**](docs/) ·
+[**Documentation portal**](https://mtabedi1390-design.github.io/atoms_V0.5/) ·
+[**Documentation source**](docs/) ·
 [**Release history**](CHANGELOG.md)
 
 </div>
@@ -559,6 +564,13 @@ The repository contains dedicated scientific, software, and operational document
 | [Verification](docs/VERIFICATION.md) | Verification notes and procedures |
 | [Repository Audit](docs/REPOSITORY_AUDIT.md) | Repository-level audit material |
 | [Architecture Decisions](docs/ARCHITECTURE_DECISIONS.md) | Recorded architectural decisions |
+| [Reproducibility](docs/REPRODUCIBILITY.md) | Proposed calculation provenance manifest; not yet emitted by runtime |
+| [Benchmarking Protocol](docs/BENCHMARKING.md) | Accuracy, compute, and rendering measurement standards |
+| [CI and Release Operations](docs/CI_AND_RELEASE.md) | Automated checks, Pages activation, and release gates |
+| [Documentation Governance](docs/DOCUMENTATION_GOVERNANCE.md) | Historical version labels and verification status policy |
+| [Visual Assets](docs/VISUAL_ASSETS.md) | Authentic screenshot and demonstration capture plan |
+| [Citation and DOI](docs/RELEASE_CITATION.md) | Citation metadata and Zenodo release workflow |
+| [Roadmap](ROADMAP.md) | Current scope and future research directions |
 | [Changelog](CHANGELOG.md) | Version history and implementation record |
 
 ---
@@ -568,11 +580,14 @@ The repository contains dedicated scientific, software, and operational document
 ~~~text
 .
 ├── .github/
-│   └── workflows/            # Hugging Face Space synchronization
+│   ├── workflows/            # Quality gates, coverage, docs, SBOM, and HF synchronization
+│   └── dependabot.yml        # Automated dependency update proposals
 ├── data/                     # Bundled scientific data and source snapshots
-├── docs/                     # Scientific, software, validation, and audit docs
-│   └── assets/               # Project identity artwork
+├── docs/
+│   ├── assets/               # Project identity artwork and visual assets
+│   └── ...                   # Scientific, software, validation, and governance documents
 ├── native/                   # C++17 numerical core
+├── schemas/                  # Proposed machine-readable calculation provenance schemas
 ├── science/                  # Python scientific backends and requirements
 ├── scripts/                  # Setup, data generation, benchmarks, and tests
 ├── src/
@@ -581,9 +596,9 @@ The repository contains dedicated scientific, software, and operational document
 │   ├── data/                 # Atomic datasets and reference snapshots
 │   ├── domain/               # Atomic systems, quantum states, and units
 │   ├── experiments/          # Experiment lifecycle and persistence
-│   ├── firebase/              # Optional cloud integration
+│   ├── firebase/             # Optional cloud integration
 │   ├── numerics/              # Numerical algorithms and isosurface extraction
-│   ├── physics/               # Solvers, providers, transitions, spectroscopy
+│   ├── physics/              # Solvers, providers, transitions, spectroscopy
 │   ├── render/                # Three.js rendering
 │   ├── sampling/              # Probability and spatial sampling
 │   ├── science/               # Scientific provider and coverage integration
@@ -592,9 +607,17 @@ The repository contains dedicated scientific, software, and operational document
 │   └── workers/               # Background computation workers
 ├── tests/
 │   └── browser/               # Playwright end-to-end scenarios
-├── server.ts                  # Express API and Python process boundary
-├── Dockerfile                 # Multi-stage production container
-├── package.json               # Scripts and JavaScript dependencies
+├── CITATION.cff              # Software citation metadata and ORCID
+├── CODE_OF_CONDUCT.md        # Community standards
+├── CONTRIBUTING.md           # Contribution and scientific review requirements
+├── Dockerfile                # Multi-stage production container
+├── LICENSE                   # Apache License 2.0
+├── mkdocs.yml                # Documentation portal configuration
+├── ROADMAP.md                # Supported scope and research directions
+├── SECURITY.md               # Vulnerability reporting policy
+├── SUPPORT.md                # Support and issue-reporting guidance
+├── server.ts                 # Express API and Python process boundary
+├── package.json              # Scripts and JavaScript dependencies
 └── CHANGELOG.md               # Version history
 ~~~
 
@@ -633,9 +656,13 @@ For software changes, preserve the separation between domain models, physics pro
 
 Scientific pull requests should not describe a method as more general, more accurate, or more physically complete than its implemented Hamiltonian and computational space justify.
 
-## License
+## License and citation
 
-A root-level project license file is not currently present in this repository. **Do not assume that the repository contents are licensed for reuse, modification, or redistribution.** A license must be added explicitly by the project owner. Third-party dependencies and bundled datasets remain subject to their own terms.
+The project-owned ATOMS materials in this repository are licensed under the **Apache License 2.0**; see the [full license text](LICENSE). The license grant does not relicense third-party dependencies, bundled datasets, fonts, or other assets, which remain subject to their respective licenses and terms. Review provenance and attribution before redistributing those materials.
+
+The machine-readable [`CITATION.cff`](CITATION.cff) records the confirmed author **Muhammad Taha Abedi**, ORCID [0009-0003-8385-3833](https://orcid.org/0009-0003-8385-3833), project title, repository, license, and current documented version `0.7.2`. **No DOI has been minted yet.** See [Citation and Archival Release Workflow](docs/RELEASE_CITATION.md) for the Zenodo release process.
+
+The documentation portal is configured in `mkdocs.yml`; publication to GitHub Pages requires the repository Pages setting and a successful deployment workflow run.
 
 ---
 

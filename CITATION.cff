@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use ATOMS in your research, please cite this software using the metadata below."
+title: "ATOMS: Computational Atomic Physics Laboratory"
+type: software
+authors:
+  - family-names: Abedi
+    given-names: Muhammad Taha
+    orcid: "https://orcid.org/0009-0003-8385-3833"
+version: 0.7.2
+license: Apache-2.0
+license-url: "https://www.apache.org/licenses/LICENSE-2.0"
+repository-code: "https://github.com/mtabedi1390-design/atoms_V0.5"
+url: "https://atoms-atomic-physics-lab.onrender.com/"
+abstract: >-
+  ATOMS is a browser-based computational atomic-physics laboratory connecting
+  analytical one-electron quantum models, multi-electron Hartree–Fock methods,
+  LS-coupled configuration interaction, post-Hartree–Fock electron correlation,
+  scientific visualization, and reproducible experiment workflows. Scientific
+  capabilities are explicitly bounded by their implemented Hamiltonians,
+  orbital spaces, numerical methods, and documented validation evidence.
+keywords:
+  - atomic physics
+  - computational physics
+  - quantum mechanics
+  - electronic structure
+  - Hartree-Fock
+  - configuration interaction
+  - electron correlation
+  - scientific visualization

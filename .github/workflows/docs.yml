@@ -1,0 +1,70 @@
+name: Documentation Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install documentation toolchain
+        run: python -m pip install mkdocs-material==9.6.18 jsonschema==4.25.1
+      - name: Validate experiment manifest schema
+        run: python -c "import json; from jsonschema import Draft202012Validator; schema=json.load(open('schemas/experiment-manifest.schema.json', encoding='utf-8')); Draft202012Validator.check_schema(schema); print('Experiment manifest schema is valid')"
+      - name: Create isolated CFF validator environment
+        run: |
+          python -m venv .cff-venv
+          .cff-venv/bin/pip install cffconvert==2.0.0
+      - name: Validate CITATION.cff schema
+        run: .cff-venv/bin/cffconvert --validate
+      - name: Validate CITATION.cff metadata
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+
+          citation = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+          assert citation["cff-version"] == "1.2.0"
+          assert citation["title"] == "ATOMS: Computational Atomic Physics Laboratory"
+          assert citation["version"] == "0.7.2"
+          assert citation["license"] == "Apache-2.0"
+          author = citation["authors"][0]
+          assert author["given-names"] == "Muhammad Taha"
+          assert author["family-names"] == "Abedi"
+          assert author["orcid"] == "https://orcid.org/0009-0003-8385-3833"
+          print("CITATION.cff metadata is valid")
+          PY
+      - name: Build documentation
+        run: mkdocs build
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
