@@ -1,10 +1,17 @@
 # Citation and Archival Release Workflow
 
-**Status:** workflow specification; no DOI is claimed or minted by this document.
+**Status:** `CITATION.cff` is present and includes the maintainer-confirmed author name, ORCID, project title, repository URL, Apache-2.0 license, and current software version `0.7.2`. No DOI is claimed or minted.
 
-## Citation metadata required
+## Confirmed citation metadata
 
-Before adding a valid CITATION.cff, the project maintainer must confirm the preferred author name(s) or collective author entity, canonical project title and repository URL, release date and version for the first citable release, preferred citation format, and any associated publication/preprint. Do not infer a person's legal name or email from a GitHub handle. Do not create a placeholder DOI.
+- Author: **Muhammad Taha Abedi**
+- ORCID: [0009-0003-8385-3833](https://orcid.org/0009-0003-8385-3833)
+- Software: **ATOMS: Computational Atomic Physics Laboratory**
+- Current documented version: `0.7.2`
+- Repository license: Apache-2.0
+- Repository: https://github.com/mtabedi1390-design/atoms_V0.5
+
+The release date and DOI are intentionally not fabricated. Add the date only when the exact version is tagged/released, and add a DOI only after Zenodo confirms the archived record. Do not infer author identity from a GitHub handle or create placeholder bibliographic fields.
 
 ## Recommended archival sequence
 
