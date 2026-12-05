@@ -1,0 +1,67 @@
+site_name: ATOMS Documentation
+site_description: Scientific, numerical, and software documentation for the ATOMS computational atomic-physics laboratory.
+site_url: https://mtabedi1390-design.github.io/atoms_V0.5/
+repo_name: mtabedi1390-design/atoms_V0.5
+repo_url: https://github.com/mtabedi1390-design/atoms_V0.5
+edit_uri: edit/main/docs/
+strict: false
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+nav:
+  - Overview: index.md
+  - User and developer:
+      - User guide: USER_GUIDE.md
+      - Architecture: ARCHITECTURE.md
+      - Developer guide: DEVELOPER_GUIDE.md
+      - API reference: API_REFERENCE.md
+  - Scientific foundations:
+      - Scientific scope: SCIENTIFIC_SCOPE.md
+      - Physics models: PHYSICS_MODELS.md
+      - Quantum states: QUANTUM_STATES.md
+      - Units and constants: UNITS_AND_CONSTANTS.md
+      - Transitions: TRANSITIONS.md
+      - Spectroscopy: SPECTROSCOPY.md
+      - Orbitals and density: ORBITALS_AND_DENSITY.md
+  - Many-electron methods:
+      - Basis sets: BASIS_SETS.md
+      - SCF convergence: SCF_CONVERGENCE.md
+      - Hartree-Fock: MULTI_ELECTRON_HARTREE_FOCK.md
+      - Atomic term structure: ATOMIC_TERM_STRUCTURE.md
+      - CSF generation: CSF_GENERATION_AND_ANGULAR_MOMENTUM.md
+      - Fixed-orbital LS-CI: LS_COUPLED_CI.md
+      - Electron correlation: ELECTRON_CORRELATION_METHODS.md
+      - Correlation user guide: ELECTRON_CORRELATION_USER_GUIDE.md
+  - Evidence and governance:
+      - Accuracy matrix: ACCURACY_MATRIX.md
+      - Validation: VALIDATION.md
+      - Correlation validation: ELECTRON_CORRELATION_VALIDATION.md
+      - Data provenance: DATA_PROVENANCE.md
+      - Data registry: DATA.md
+      - Verification history: VERIFICATION.md
+      - Reproducibility: REPRODUCIBILITY.md
+      - Benchmarking protocol: BENCHMARKING.md
+      - Roadmap: ../ROADMAP.md
+      - Documentation governance: DOCUMENTATION_GOVERNANCE.md
+      - Visual assets: VISUAL_ASSETS.md
+      - Citation and DOI: RELEASE_CITATION.md
