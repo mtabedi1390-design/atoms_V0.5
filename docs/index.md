@@ -24,4 +24,4 @@ The current documented release is v0.7.2. It includes one-electron Schrödinger 
 
 ## Project governance
 
-See the [roadmap](ROADMAP.md), [documentation governance](DOCUMENTATION_GOVERNANCE.md), [citation workflow](RELEASE_CITATION.md), and [visual asset capture plan](VISUAL_ASSETS.md). The root project license and formal citation metadata remain pending explicit maintainer confirmation.
+See the [roadmap](ROADMAP.md), [documentation governance](DOCUMENTATION_GOVERNANCE.md), [citation workflow](RELEASE_CITATION.md), and [visual asset capture plan](VISUAL_ASSETS.md). The root project license is Apache-2.0, and `CITATION.cff` records the maintainer-confirmed author Muhammad Taha Abedi and ORCID 0009-0003-8385-3833. A release date and DOI will be added only after a versioned archival release is verified.
