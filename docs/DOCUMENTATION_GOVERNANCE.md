@@ -22,4 +22,4 @@ Older version labels are provenance, not decoration. A historical document must 
 
 Every new scientific capability document should state its applicable release, model scope, source revision where practical, verification status, and known limitations. Dataset documentation should additionally include upstream source, license/terms, checksum, transformation, and coverage.
 
-The legal project license and citation author metadata require explicit maintainer confirmation. Product screenshots and GIFs require authentic application captures; the current poster is conceptual artwork and no synthetic screenshots are substituted.
+The root project license is confirmed as Apache-2.0. `CITATION.cff` records the maintainer-confirmed author Muhammad Taha Abedi and ORCID 0009-0003-8385-3833; release-date metadata and DOI remain deferred until a versioned archival release. This license applies to project-owned materials and does not override third-party dependency, dataset, font, or asset terms. Product screenshots and GIFs require authentic application captures; the current poster is conceptual artwork and no synthetic screenshots are substituted.
