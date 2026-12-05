@@ -653,11 +653,13 @@ For software changes, preserve the separation between domain models, physics pro
 
 Scientific pull requests should not describe a method as more general, more accurate, or more physically complete than its implemented Hamiltonian and computational space justify.
 
-## License
+## License and citation
 
-A root-level project license file is not currently present in this repository. **Do not assume that the repository contents are licensed for reuse, modification, or redistribution.** A license must be added explicitly by the project owner. Third-party dependencies and bundled datasets remain subject to their own terms.
+The project-owned ATOMS materials in this repository are licensed under the **Apache License 2.0**; see the [full license text](LICENSE). The license grant does not relicense third-party dependencies, bundled datasets, fonts, or other assets, which remain subject to their respective licenses and terms. Review provenance and attribution before redistributing those materials.
 
-The repository also does not yet include a confirmed `CITATION.cff` or DOI. See [Citation and Archival Release Workflow](docs/RELEASE_CITATION.md). The documentation portal is configured in `mkdocs.yml`; publication to GitHub Pages requires the repository Pages setting and a successful workflow run.
+The machine-readable [`CITATION.cff`](CITATION.cff) records the confirmed author **Muhammad Taha Abedi**, ORCID [0009-0003-8385-3833](https://orcid.org/0009-0003-8385-3833), project title, repository, license, and current documented version `0.7.2`. **No DOI has been minted yet.** See [Citation and Archival Release Workflow](docs/RELEASE_CITATION.md) for the Zenodo release process.
+
+The documentation portal is configured in `mkdocs.yml`; publication to GitHub Pages requires the repository Pages setting and a successful deployment workflow run.
 
 ---
 
