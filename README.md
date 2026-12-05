@@ -565,6 +565,7 @@ The repository contains dedicated scientific, software, and operational document
 | [Architecture Decisions](docs/ARCHITECTURE_DECISIONS.md) | Recorded architectural decisions |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Proposed calculation provenance manifest; not yet emitted by runtime |
 | [Benchmarking Protocol](docs/BENCHMARKING.md) | Accuracy, compute, and rendering measurement standards |
+| [CI and Release Operations](docs/CI_AND_RELEASE.md) | Automated checks, Pages activation, and release gates |
 | [Documentation Governance](docs/DOCUMENTATION_GOVERNANCE.md) | Historical version labels and verification status policy |
 | [Visual Assets](docs/VISUAL_ASSETS.md) | Authentic screenshot and demonstration capture plan |
 | [Citation and DOI](docs/RELEASE_CITATION.md) | Citation metadata and Zenodo release workflow |
