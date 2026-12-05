@@ -12,8 +12,8 @@ A numerical result is interpretable only when its model, inputs, computational s
 - Hamiltonian, nuclear model, relativistic treatment, and physical-constants convention.
 - Method, reference determinant/ensemble, basis-set name/version, frozen-core definition, active space, and root count.
 - Numerical thresholds, maximum iterations, solver, and convergence status.
-- Energy components and units, with the energy-identity residual where relevant.
-- Input payload hash and dataset/source identifiers with SHA-256 checksums.
+- Total energy and its unit for successful calculations; reference/correlation components and the energy-identity residual where relevant.
+- SHA-256 digest of the canonical input payload and one or more stable dataset/source identifiers.
 - Runtime versions (Node.js, Python, PySCF, NumPy, SciPy, libcint, Basis Set Exchange), operating system, architecture, and hardware.
 - Warnings, rejected approximations, resource-limit checks, and failure messages.
 
