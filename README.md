@@ -23,7 +23,7 @@ short_description: Interactive 3D atomic physics laboratory with Schrödinger, D
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL2-black?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![PySCF](https://img.shields.io/badge/PySCF-2.15.1-1f6feb?style=for-the-badge)](https://pyscf.org/)
 
-[**Open the hosted laboratory**](https://atoms-atomic-physics-lab.onrender.com/) · [**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) · [**Documentation**](docs/)
+[**Open the hosted laboratory**](https://atoms-atomic-physics-lab.onrender.com/) · [**Launch Presentation Mode**](https://atoms-atomic-physics-lab.onrender.com/?showcase=1) · [**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) · [**Documentation**](docs/)
 
 </div>
 
