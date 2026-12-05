@@ -5,32 +5,3 @@ html, body, #root { height: 100%; margin: 0; background: #000; }
 .font-mono, code, kbd { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
 * { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
 input[type="range"] { background: transparent; }
-
-/* Immersive presentation mode: keep the scientific viewport mounted while
-   removing the surrounding dashboard chrome for clean demos and captures. */
-[data-showcase="true"] {
-  background:
-    radial-gradient(ellipse at 50% 46%, rgba(120, 74, 15, 0.12), transparent 48%),
-    #020304;
-}
-[data-showcase="true"] main {
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(20, 45, 58, 0.18), transparent 58%),
-    #020304;
-}
-[data-showcase="true"] main > div.pointer-events-none.absolute.bottom-3.left-3 {
-  opacity: 0.58;
-  transition: opacity 180ms ease;
-}
-[data-showcase="true"] main > div.pointer-events-none.absolute.bottom-3.left-3:hover {
-  opacity: 1;
-}
-[data-showcase="true"] canvas {
-  outline: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-showcase="true"] * {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
