@@ -16,11 +16,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install project dependencies
         run: npm install --no-audit --no-fund
+      - name: Install isolated scientific backend
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r science/requirements.txt
       - name: Install matching Vitest coverage provider
         run: npm install --no-save --no-audit --no-fund @vitest/coverage-v8@2.1.9
       - name: Run coverage
+        env:
+          ATOMS_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: npx vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov
       - name: Upload LCOV report
         if: always()
