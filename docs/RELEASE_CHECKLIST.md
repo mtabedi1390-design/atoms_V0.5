@@ -21,8 +21,9 @@ This checklist is a release process specification. A checked item must be backed
 - [ ] README version, changelog, roadmap, and scientific scope are consistent.
 - [ ] Historical verification records remain clearly dated and are not represented as current CI.
 - [ ] Authentic application screenshots and demo video identify the release and calculation inputs.
-- [ ] Project license is confirmed and present at repository root.
-- [ ] CITATION.cff author/title/date metadata is confirmed.
+- [x] Project license is confirmed: Apache-2.0, present in the root `LICENSE` file.
+- [x] `CITATION.cff` includes maintainer-confirmed author, ORCID, title, repository, license, and current software version.
+- [ ] Release date is added to citation metadata only when the exact version is tagged/released.
 - [ ] GitHub–Zenodo archive is configured and the release DOI is verified.
 - [ ] Release tag and GitHub release notes are created after all checks pass.
 
