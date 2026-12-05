@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mtabedi1390-design/atoms_V0.5/blob/main/schemas/experiment-manifest.schema.json",
+  "title": "ATOMS Calculation Provenance Manifest",
+  "description": "Proposed external provenance schema. The current application is not claimed to emit this object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "software",
+    "createdAt",
+    "system",
+    "model",
+    "method",
+    "numerics",
+    "result",
+    "environment"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "calculationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "software": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "repository"
+      ],
+      "properties": {
+        "name": {
+          "const": "ATOMS"
+        },
+        "version": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "atomicNumber",
+        "electronCount",
+        "charge",
+        "spin2S"
+      ],
+      "properties": {
+        "atomicNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 118
+        },
+        "electronCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "charge": {
+          "type": "integer"
+        },
+        "spin2S": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "configuration": {
+          "type": "string"
+        },
+        "isotope": {
+          "type": "string"
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hamiltonian",
+        "nuclearModel",
+        "relativistic"
+      ],
+      "properties": {
+        "hamiltonian": {
+          "type": "string"
+        },
+        "nuclearModel": {
+          "type": "string"
+        },
+        "relativistic": {
+          "type": "boolean"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "referenceType"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "referenceType": {
+          "type": "string"
+        },
+        "basisSet": {
+          "type": "string"
+        },
+        "basisSetVersion": {
+          "type": "string"
+        },
+        "frozenCore": {
+          "type": "string"
+        },
+        "activeSpace": {
+          "type": "string"
+        },
+        "rootCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orbitalOptimization": {
+          "type": "boolean"
+        }
+      }
+    },
+    "numerics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "converged"
+      ],
+      "properties": {
+        "converged": {
+          "type": "boolean"
+        },
+        "energyToleranceHa": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "densityTolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxIterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "solver": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "unconverged",
+            "rejected",
+            "failed"
+          ]
+        },
+        "totalEnergy": {
+          "$ref": "#/$defs/energy"
+        },
+        "referenceEnergy": {
+          "$ref": "#/$defs/energy"
+        },
+        "correlationEnergy": {
+          "$ref": "#/$defs/energy"
+        },
+        "energyIdentityResidualHa": {
+          "type": "number"
+        },
+        "stateResolution": {
+          "enum": [
+            "determinant",
+            "ls-term",
+            "one-electron",
+            "not-applicable"
+          ]
+        },
+        "error": {
+          "type": "string"
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "datasetIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "architecture"
+      ],
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "node": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "pyscf": {
+          "type": "string"
+        },
+        "numpy": {
+          "type": "string"
+        },
+        "scipy": {
+          "type": "string"
+        },
+        "libcint": {
+          "type": "string"
+        },
+        "basisSetExchange": {
+          "type": "string"
+        },
+        "hardware": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "energy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "Ha",
+            "eV"
+          ]
+        }
+      }
+    }
+  }
+}
