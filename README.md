@@ -21,7 +21,8 @@ A research-oriented, browser-based environment for computational atomic physics 
 
 <br/>
 
-[![Release](https://img.shields.io/badge/release-v0.7.2-2563eb?style=for-the-badge)](https://github.com/mtabedi1390-design/atoms_V0.5)\n[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/release-v0.7.2-2563eb?style=for-the-badge)](https://github.com/mtabedi1390-design/atoms_V0.5)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Quality Gates](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/quality.yml)
 [![Coverage](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/coverage.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/coverage.yml)
 [![Documentation](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/docs.yml)
