@@ -33,6 +33,20 @@ short_description: Interactive 3D atomic physics laboratory with Schrödinger, D
 >
 > The GitHub repository retains the historical name **atoms_V0.5**; the application and source tree have since advanced to **v0.7.2**. The repository name is not the current software version.
 
+## Visual identity
+
+<div align="center">
+
+<a href="docs/assets/atoms-lab-poster.svg">
+  <img src="docs/assets/atoms-lab-poster.svg" alt="ATOMS — Computational Atomic Physics Laboratory poster" width="100%" />
+</a>
+
+*ATOMS v0.7.2 — scientific identity artwork. The orbital illustration is a conceptual visualization, not a screenshot or measured output from the application.*
+
+</div>
+
+---
+
 ## Overview
 
 **ATOMS** is a browser-based computational laboratory for exploring the electronic structure and physics of isolated atoms and ions. It brings interactive three-dimensional visualization together with analytical quantum-mechanical models and live numerical calculations.
