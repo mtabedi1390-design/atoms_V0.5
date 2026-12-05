@@ -61,7 +61,7 @@ function resolvePythonExe(): string | null {
       const out = execFileSync(exe, [BACKEND_SCRIPT], {
         input: JSON.stringify({ action: "capabilities" }),
         encoding: "utf8",
-        timeout: 15000,
+        timeout: 90000,
       });
       const parsed = JSON.parse(out) as HFCapabilitiesResponse;
       if (parsed.available) return exe;
@@ -84,7 +84,7 @@ function createNodeSubprocessHFTransport(pythonExe: string): HFTransport {
       const out = execFileSync(pythonExe, [BACKEND_SCRIPT], {
         input: JSON.stringify({ action: "capabilities" }),
         encoding: "utf8",
-        timeout: 15000,
+        timeout: 90000,
       });
       return JSON.parse(out) as HFCapabilitiesResponse;
     },
@@ -98,7 +98,7 @@ function createNodeSubprocessHFTransport(pythonExe: string): HFTransport {
         const child = execFile(
           pythonExe,
           [BACKEND_SCRIPT],
-          { maxBuffer: 32 * 1024 * 1024, timeout: 60000 },
+          { maxBuffer: 32 * 1024 * 1024, timeout: 120000 },
           (err, stdout, stderr) => {
             if (signal?.aborted) {
               reject(new DOMException("Calculation aborted", "AbortError"));
