@@ -22,6 +22,9 @@ A research-oriented, browser-based environment for computational atomic physics 
 <br/>
 
 [![Release](https://img.shields.io/badge/release-v0.7.2-2563eb?style=for-the-badge)](https://github.com/mtabedi1390-design/atoms_V0.5)
+[![Quality Gates](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/quality.yml)
+[![Coverage](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/coverage.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/coverage.yml)
+[![Documentation](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/mtabedi1390-design/atoms_V0.5/actions/workflows/docs.yml)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL2-black?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
@@ -34,7 +37,8 @@ A research-oriented, browser-based environment for computational atomic physics 
 [**Launch laboratory**](https://atoms-atomic-physics-lab.onrender.com/) ·
 [**Hugging Face Space**](https://huggingface.co/spaces/Mosesstaff/atoms-quantum-lab) ·
 [**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) ·
-[**Documentation**](docs/) ·
+[**Documentation portal**](https://mtabedi1390-design.github.io/atoms_V0.5/) ·
+[**Documentation source**](docs/) ·
 [**Release history**](CHANGELOG.md)
 
 </div>
@@ -559,6 +563,12 @@ The repository contains dedicated scientific, software, and operational document
 | [Verification](docs/VERIFICATION.md) | Verification notes and procedures |
 | [Repository Audit](docs/REPOSITORY_AUDIT.md) | Repository-level audit material |
 | [Architecture Decisions](docs/ARCHITECTURE_DECISIONS.md) | Recorded architectural decisions |
+| [Reproducibility](docs/REPRODUCIBILITY.md) | Proposed calculation provenance manifest; not yet emitted by runtime |
+| [Benchmarking Protocol](docs/BENCHMARKING.md) | Accuracy, compute, and rendering measurement standards |
+| [Documentation Governance](docs/DOCUMENTATION_GOVERNANCE.md) | Historical version labels and verification status policy |
+| [Visual Assets](docs/VISUAL_ASSETS.md) | Authentic screenshot and demonstration capture plan |
+| [Citation and DOI](docs/RELEASE_CITATION.md) | Citation metadata and Zenodo release workflow |
+| [Roadmap](ROADMAP.md) | Current scope and future research directions |
 | [Changelog](CHANGELOG.md) | Version history and implementation record |
 
 ---
@@ -568,9 +578,17 @@ The repository contains dedicated scientific, software, and operational document
 ~~~text
 .
 ├── .github/
-│   └── workflows/            # Hugging Face Space synchronization
+│   ├── workflows/            # Quality gates, coverage, docs, SBOM, and HF synchronization
+│   └── dependabot.yml        # Automated dependency update proposals
 ├── data/                     # Bundled scientific data and source snapshots
 ├── docs/                     # Scientific, software, validation, and audit docs
+├── schemas/                  # Proposed machine-readable calculation provenance schemas
+├── mkdocs.yml                # Documentation portal configuration
+├── CONTRIBUTING.md           # Contribution and scientific review requirements
+├── CODE_OF_CONDUCT.md        # Community standards
+├── SECURITY.md               # Vulnerability reporting policy
+├── SUPPORT.md                # Support and issue-reporting guidance
+├── ROADMAP.md                # Supported scope and research directions
 │   └── assets/               # Project identity artwork
 ├── native/                   # C++17 numerical core
 ├── science/                  # Python scientific backends and requirements
@@ -636,6 +654,8 @@ Scientific pull requests should not describe a method as more general, more accu
 ## License
 
 A root-level project license file is not currently present in this repository. **Do not assume that the repository contents are licensed for reuse, modification, or redistribution.** A license must be added explicitly by the project owner. Third-party dependencies and bundled datasets remain subject to their own terms.
+
+The repository also does not yet include a confirmed `CITATION.cff` or DOI. See [Citation and Archival Release Workflow](docs/RELEASE_CITATION.md). The documentation portal is configured in `mkdocs.yml`; publication to GitHub Pages requires the repository Pages setting and a successful workflow run.
 
 ---
 
