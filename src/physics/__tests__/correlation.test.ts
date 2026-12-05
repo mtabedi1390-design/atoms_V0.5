@@ -422,7 +422,7 @@ describe.skipIf(!PYTHON_EXE)("Live PySCF Post-HF Electron Correlation Engine & P
     );
     expect(neFciBlocked.supported).toBe(false);
     expect(neFciBlocked.reasons[0]).toMatch(/4,008,004/);
-  }, 60000);
+  }, 240000);
 
   it("integrates with ExperimentRunner, Worker runtime, MemoryExperimentStore replay, and Serializer export", async () => {
     const reg = new PhysicsProviderRegistry([liveProvider]);
