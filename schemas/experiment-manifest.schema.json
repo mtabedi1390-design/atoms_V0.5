@@ -14,7 +14,8 @@
     "method",
     "numerics",
     "result",
-    "environment"
+    "environment",
+    "inputs"
   ],
   "properties": {
     "schemaVersion": {
@@ -35,7 +36,8 @@
       "required": [
         "name",
         "version",
-        "repository"
+        "repository",
+        "commit"
       ],
       "properties": {
         "name": {
@@ -233,10 +235,16 @@
         "datasetIds": {
           "type": "array",
           "items": {
-            "type": "string"
-          }
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
         }
-      }
+      },
+      "required": [
+        "sha256",
+        "datasetIds"
+      ]
     },
     "environment": {
       "type": "object",
@@ -299,5 +307,78 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "status": {
+                "const": "success"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "numerics": {
+            "properties": {
+              "converged": {
+                "const": true
+              }
+            },
+            "required": [
+              "converged"
+            ]
+          },
+          "result": {
+            "required": [
+              "totalEnergy"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "status": {
+                "const": "unconverged"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "numerics": {
+            "properties": {
+              "converged": {
+                "const": false
+              }
+            },
+            "required": [
+              "converged"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }
