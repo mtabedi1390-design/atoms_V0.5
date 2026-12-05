@@ -675,7 +675,7 @@ export default function App() {
         activeCount={activeExecCount}
       />}
 
-      <div className="pointer-events-none fixed right-3 top-3 z-[100] flex items-center gap-2">
+      <div className={cn("pointer-events-none fixed right-3 z-[100] flex items-center gap-2", showcaseMode ? "top-3" : "bottom-3")}>
         {showcaseMode && (
           <span className="hidden rounded-full border border-amber-400/25 bg-black/70 px-3 py-1.5 font-mono text-[10px] tracking-[0.22em] text-amber-200/80 backdrop-blur-md sm:inline">
             ATOMS · PRESENTATION
