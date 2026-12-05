@@ -1,213 +1,381 @@
 ---
-title: ATOMS — Atomic Physics Laboratory
+title: ATOMS — Computational Atomic Physics Laboratory
 emoji: ⚛️
 colorFrom: blue
 colorTo: indigo
 sdk: docker
 app_port: 3000
 pinned: false
-short_description: Interactive 3D atomic physics laboratory with Schrödinger, Dirac, PySCF Hartree–Fock, LS-CI and post-HF methods.
+short_description: An interactive computational laboratory for quantum states, atomic structure, spectroscopy, Hartree–Fock, LS-CI and electron correlation.
 ---
 
 <div align="center">
 
 # ⚛️ ATOMS
 
-### An Interactive Computational Atomic-Physics Laboratory
+### COMPUTATIONAL ATOMIC PHYSICS LABORATORY
 
-**Explore atomic structure, quantum states, orbitals, spectra, and many-electron physics in one scientific workspace.**
+**From quantum states and relativistic wavefunctions to many-electron atomic structure and electron correlation.**
+
+A research-oriented, browser-based environment for computational atomic physics — combining analytical quantum models, numerical electronic-structure methods, interactive 3D visualization, and inspectable scientific workflows.
+
+<br/>
 
 [![Release](https://img.shields.io/badge/release-v0.7.2-2563eb?style=for-the-badge)](https://github.com/mtabedi1390-design/atoms_V0.5)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL2-black?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![PySCF](https://img.shields.io/badge/PySCF-2.15.1-1f6feb?style=for-the-badge)](https://pyscf.org/)
+[![Python](https://img.shields.io/badge/Python-Scientific%20Backend-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-[**Open the hosted laboratory**](https://atoms-atomic-physics-lab.onrender.com/) · [**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) · [**Documentation**](docs/)
+<br/>
+
+[**Launch laboratory**](https://atoms-atomic-physics-lab.onrender.com/) ·
+[**Source code**](https://github.com/mtabedi1390-design/atoms_V0.5) ·
+[**Documentation**](docs/) ·
+[**Release history**](CHANGELOG.md)
 
 </div>
 
 ---
 
-> **Current project release: v0.7.2 — Post-Hartree–Fock Electron Correlation**
+> **Current software version: `v0.7.2` — Post-Hartree–Fock Electron Correlation**
 >
-> The GitHub repository retains the historical name **atoms_V0.5**; the application and source tree have since advanced to **v0.7.2**. The repository name is not the current software version.
+> The repository retains the historical name `atoms_V0.5`. This is a repository-name artifact, not the current application version.
 
-## Visual identity
+## Project identity
 
 <div align="center">
 
 <a href="docs/assets/atoms-lab-poster.svg">
-  <img src="docs/assets/atoms-lab-poster.svg" alt="ATOMS — Computational Atomic Physics Laboratory poster" width="100%" />
+  <img src="docs/assets/atoms-lab-poster.svg" alt="ATOMS — Computational Atomic Physics Laboratory" width="100%" />
 </a>
 
-*ATOMS v0.7.2 — scientific identity artwork. The orbital illustration is a conceptual visualization, not a screenshot or measured output from the application.*
+*Project identity artwork. The orbital illustration is conceptual artwork; it is not presented as a screenshot, numerical result, or measured output from the application.*
 
 </div>
 
----
+## What is ATOMS?
 
-## Overview
+**ATOMS** is an interactive computational laboratory for investigating the electronic structure of atoms and ions. It connects several layers of atomic physics inside one browser-based application:
 
-**ATOMS** is a browser-based computational laboratory for exploring the electronic structure and physics of isolated atoms and ions. It brings interactive three-dimensional visualization together with analytical quantum-mechanical models and live numerical calculations.
+- **Quantum mechanics:** analytical hydrogenic Schrödinger states and relativistic point-Coulomb Dirac states.
+- **Atomic structure:** electronic configurations, quantum-state descriptions, energy structure, and reference data.
+- **Radiative processes:** one-electron electric-dipole transitions, angular-momentum selection rules, oscillator strengths, and spontaneous-emission rates.
+- **Many-electron theory:** live Hartree–Fock calculations using PySCF, Russell–Saunders term analysis, and fixed-orbital LS-coupled configuration interaction.
+- **Electron correlation:** supported MP2, CISD, and bounded FCI/CASCI calculations.
+- **Scientific visualization:** interactive 3D probability clouds, volumetric fields, isosurfaces, radial plots, and 2D spatial slices.
+- **Reproducible experiments:** typed experiment definitions, execution records, provenance, cancellation, persistence, and JSON import/export.
 
-The project spans two complementary levels of atomic physics:
-
-- **One-electron quantum mechanics:** non-relativistic Schrödinger and relativistic Dirac–Coulomb states, radial wavefunctions, probability densities, transition matrix elements, and discrete spectra.
-- **Many-electron atomic structure:** live Hartree–Fock calculations, Russell–Saunders term analysis, fixed-orbital LS-coupled configuration interaction, and post-Hartree–Fock electron-correlation methods.
-
-ATOMS is designed around explicit model domains and capability checks. When a method is not available for a particular system or physical model, the application should report that limitation rather than silently substitute an unrelated approximation or fabricate a numerical result.
+ATOMS is not intended to make every atomic method appear universally applicable. Its architecture is organized around explicit Hamiltonians, model domains, solver capabilities, and method-specific limitations. Unsupported calculations should be rejected or reported as unavailable rather than silently replaced by a physically different approximation.
 
 ## At a glance
 
-| Area | Current scope |
+| Dimension | Current implementation |
 |---|---|
-| Atomic systems | Elements with atomic number \(Z=1\ldots118\); neutral atoms and supported ions |
-| Quantum models | Non-relativistic Schrödinger and relativistic Dirac–Coulomb, within their stated domains |
-| 3D visualization | WebGL2, orbital probability clouds, volumetric fields, isosurfaces, and 2D slices |
-| Multi-electron mean field | Live PySCF Hartree–Fock: RHF, UHF, ROHF, and spherical-average atomic HF |
-| Atomic terms | Russell–Saunders \(^{2S+1}L^\pi\) enumeration and fixed-orbital LS-coupled CI |
-| Electron correlation | RMP2, UMP2, ROMP2, RCISD, UCISD, and bounded FCI/CASCI |
-| Experiment records | IndexedDB persistence, replay, cancellation, and JSON import/export |
-| Execution | Browser application with an optional local Python scientific backend |
+| Application | Browser-based computational laboratory |
+| Atomic domain | Atomic-number domain represented for `Z = 1…118`; solver and dataset coverage is method-dependent |
+| Laboratory workspaces | 11 connected workspaces |
+| Quantum models | Hydrogenic Schrödinger and point-Coulomb Dirac |
+| 3D rendering | Three.js, WebGL2, probability sampling, volumetric fields, isosurfaces |
+| Many-electron mean field | PySCF RHF, UHF, ROHF, and spherical-average atomic HF |
+| Atomic term structure | LS-term enumeration and fixed-orbital LS-coupled CI |
+| Electron correlation | RMP2, UMP2, ROMP2, RCISD, UCISD, bounded FCI/CASCI |
+| Experiment platform | Workers, IndexedDB, cancellation, replay, JSON bundles |
+| Scientific data | NIST-derived references, CODATA constants, basis-set data, curated datasets |
+| Deployment | Multi-stage Docker image; Node.js/Express and Python scientific runtime |
+
+**Coverage is not uniform across methods.** The existence of an element in the periodic-table interface does not imply that every solver, basis, observable, or reference dataset supports that element. See the [Accuracy and Coverage Matrix](docs/ACCURACY_MATRIX.md).
+
+---
+
+## Contents
+
+- [Scientific workspaces](#scientific-workspaces)
+- [Physics and computational methods](#physics-and-computational-methods)
+- [Scientific boundaries](#scientific-boundaries)
+- [Coverage and reference data](#coverage-and-reference-data)
+- [Validation and numerical evidence](#validation-and-numerical-evidence)
+- [Software architecture](#software-architecture)
+- [Technology stack](#technology-stack)
+- [Quick start](#quick-start)
+- [Execution modes](#execution-modes)
+- [Configuration and API](#configuration-and-api)
+- [Testing and verification](#testing-and-verification)
+- [Documentation map](#documentation-map)
+- [Repository structure](#repository-structure)
+- [Data provenance and scientific references](#data-provenance-and-scientific-references)
+- [Development and contributions](#development-and-contributions)
+- [License](#license)
+
+---
 
 ## Scientific workspaces
 
-ATOMS currently organizes its functionality into **11 connected workspaces**.
+ATOMS currently contains **11 connected workspaces** sharing a common laboratory state and experiment model.
 
-| Workspace | Purpose |
-|---|---|
-| **1. Workbench** | Interactive 3D atomic visualization, Monte Carlo probability clouds, Schrödinger/Dirac display modes, volumetric orbitals, and isosurfaces |
-| **2. Atomic Systems** | Construct atoms and ions, select isotopes and nuclear models, configure electron count, and inspect solver compatibility |
-| **3. Quantum States** | Explore non-relativistic \((n,l,m_l,m_s)\) and relativistic Dirac \((n,\kappa,j,m_j)\) states and radial properties |
-| **4. Energy Structure** | Compare Schrödinger and Sommerfeld–Dirac energies, fine-structure trends, ionization data, and reference Hartree–Fock energies |
-| **5. Transitions** | Evaluate one-electron electric-dipole (E1) selection rules, matrix elements, oscillator strengths, and Einstein A coefficients |
-| **6. Spectroscopy** | Build discrete Lyman, Balmer, Paschen, or custom spectra and compare hydrogenic results with NIST reference data |
-| **7. Hartree–Fock** | Run live multi-electron PySCF calculations with supported determinant and spherical-average reference methods |
-| **8. Atomic Terms & CI** | Enumerate LS terms, select symmetry blocks, construct configuration-state functions, and run fixed-orbital LS-coupled CI |
-| **9. Electron Correlation** | Run supported MP2, CISD, and bounded FCI/CASCI calculations with resource preflight and matched-method comparisons |
-| **10. Analysis** | Inspect radial distributions, 2D spatial slices, expectation values, and atomic-data coverage |
-| **11. Experiment History** | Store, inspect, replay, cancel, import, and export scientific experiment records |
+| # | Workspace | Scientific purpose |
+|---:|---|---|
+| 01 | **Workbench** | Interactive 3D atomic states, probability clouds, volumetric representations, isosurfaces, and visualization controls |
+| 02 | **Atomic Systems** | Atom and ion construction, isotope selection, nuclear-model metadata, electron count, and solver compatibility |
+| 03 | **Quantum States** | Non-relativistic `(n, l, m_l, m_s)` and relativistic Dirac `(n, κ, j, m_j)` state descriptions |
+| 04 | **Energy Structure** | Hydrogenic energy models, relativistic fine-structure trends, ionization references, and supported Hartree–Fock comparisons |
+| 05 | **Transitions** | One-electron E1 selection rules, angular factors, dipole matrix elements, oscillator strengths, and Einstein A coefficients |
+| 06 | **Spectroscopy** | Discrete hydrogenic Lyman, Balmer, Paschen, and custom spectral series |
+| 07 | **Hartree–Fock** | Live PySCF mean-field calculations with restricted, unrestricted, restricted-open-shell, and spherical-average atomic references |
+| 08 | **Atomic Terms & CI** | LS-term enumeration, configuration-state functions, symmetry blocks, and fixed-orbital LS-coupled CI |
+| 09 | **Electron Correlation** | MP2, CISD, and resource-bounded FCI/CASCI calculations |
+| 10 | **Analysis** | Radial distributions, expectation values, spatial slices, solver diagnostics, and data-coverage inspection |
+| 11 | **Experiment History** | Persistent experiment records, result inspection, replay, cancellation, and JSON bundle import/export |
 
-The workspaces share a common laboratory state and result model. Visualization, numerical execution, and persistence are separated so that a calculation can be inspected without making the rendering layer responsible for the underlying physics.
+The interface is divided into workspaces, but the scientific model is not intended to be fragmented. Typed domain objects, provider declarations, experiment schemas, and structured results connect the user interface to the numerical engines.
 
-## Scientific capabilities
+## Physics and computational methods
 
-### One-electron quantum mechanics
+### 1. One-electron quantum mechanics
 
-- Analytical non-relativistic hydrogenic Schrödinger solutions, including radial functions, angular states, radial nodes, expectation values, and probability current.
-- Relativistic point-Coulomb Dirac solutions with large and small radial spinor components and the corresponding angular spinors.
-- Reduced-mass scaling for supported finite-nuclear-mass one-electron models.
-- Non-relativistic and Dirac E1 transition analysis, polarization channels, oscillator strengths, and spontaneous-emission rates.
-- Discrete vacuum hydrogenic spectra with explicit comparison to NIST reference values.
+#### Schrödinger–Coulomb model
 
-These are model-specific results. The hydrogenic analytical solvers describe one-electron Coulomb systems; they are not substitutes for correlated many-electron atomic calculations.
+The non-relativistic hydrogenic engine provides analytical solutions for one-electron Coulomb systems, including:
 
-### Multi-electron Hartree–Fock — v0.7.0
+- Radial wavefunctions and radial probability distributions.
+- Complex spherical harmonics and real tesseral representations.
+- Magnetic-sublevel and nodal-structure analysis.
+- Bound-state energies and expectation values.
+- Reduced-mass scaling for supported finite-nuclear-mass cases.
+- Probability-current quantities and numerical integration checks.
+
+The exactness of these results is conditional on the stated one-electron Coulomb Hamiltonian. They are not many-electron solutions.
+
+#### Dirac–Coulomb model
+
+The relativistic one-electron engine provides point-Coulomb Dirac solutions within its mathematical domain:
+
+- Large and small radial spinor components, `P_{nκ}(r)` and `Q_{nκ}(r)`.
+- Relativistic angular spinors.
+- Sommerfeld–Dirac energy structure and fine-structure splitting.
+- Relativistic expectation values and normalization diagnostics.
+- Explicit domain checks for supercritical or otherwise unsupported parameter combinations.
+
+The implemented analytical model is a point-Coulomb one-electron treatment. It must not be interpreted as a general finite-nucleus, multi-electron Dirac–Fock, or QED solver.
+
+### 2. Multi-electron Hartree–Fock — `v0.7.0`
 
 The live Hartree–Fock backend uses **PySCF 2.15.1**, **libcint**, and **Basis Set Exchange 0.12**.
 
-Supported reference models are kept distinct:
+| Reference | Physical interpretation | Important distinction |
+|---|---|---|
+| **RHF** | Restricted Hartree–Fock | Closed-shell single-determinant reference |
+| **UHF** | Unrestricted Hartree–Fock | Spin-dependent orbitals; spin contamination must be assessed |
+| **ROHF** | Restricted open-shell Hartree–Fock | Open-shell determinant reference with shared spatial-orbital constraints |
+| **AtomSphAverageRHF** | Spherical-average atomic Hartree–Fock | Fractional-occupation ensemble, not a pure spin eigenstate |
 
-- **RHF:** restricted closed-shell determinant reference.
-- **UHF:** unrestricted determinant reference, including spin diagnostics.
-- **ROHF:** restricted open-shell determinant reference.
-- **AtomSphAverageRHF:** spherical-average fractional-occupation ensemble for atomic configurations.
+The workspace exposes supported atomic configurations, basis selection, SCF controls, convergence diagnostics, energy decomposition, orbital information, and spatial density fields.
 
-The interface exposes supported atomic configurations, basis-set selection, SCF controls, convergence diagnostics, radial and angular checks, and spatial orbital/density fields.
+The spherical-average atomic model is deliberately distinguished from determinant references. It is not automatically a valid reference for the implemented MP2/CISD/FCI correlation workflows.
 
-The spherical-average atomic HF model is an ensemble construction. It is not interchangeable with a pure spin eigenstate or a conventional single-determinant reference for post-HF correlation.
+### 3. Atomic terms and LS-coupled CI — `v0.7.1`
 
-### Atomic terms and LS-coupled CI — v0.7.1
+The Atomic Terms & CI workspace implements:
 
-The Atomic Terms & CI workspace provides:
+- Russell–Saunders term enumeration, `^{2S+1}L^π`.
+- Equivalent-shell microstate and term-structure analysis.
+- Racah seniority where supported.
+- Multi-shell angular-momentum coupling.
+- Selection of target `L`, `S`, and parity blocks.
+- Configuration-state-function (CSF) construction.
+- Slater–Condon Hamiltonian construction and diagonalization.
+- Single-configuration, valence-active-space, valence-plus-virtual, and custom-configuration workflows.
+- Cross-checks against PySCF determinant FCI for supported CAS-complete cases.
 
-- Russell–Saunders term enumeration \(^{2S+1}L^\pi\).
-- Equivalent-shell term structure, Racah seniority where supported, and multi-shell angular-momentum coupling.
-- Selection of target \(L\), \(S\), and parity symmetry blocks.
-- Configuration-state-function construction and Slater–Condon Hamiltonian diagonalization.
-- Single-configuration, valence-active-space, valence-plus-virtual, and custom configuration workflows.
-- Numerical cross-checks against PySCF FCI for supported cases and comparisons with documented reference data.
+**Method boundary:** this is a **fixed-radial-orbital LS-CI** implementation. It does not optimize radial orbitals and is not MCHF or CASSCF.
 
-**Important method boundary:** the implemented LS-CI solver uses fixed radial orbitals. It does **not** perform multiconfiguration Hartree–Fock (MCHF) radial-orbital optimization.
+### 4. Post-Hartree–Fock electron correlation — `v0.7.2`
 
-### Post-Hartree–Fock electron correlation — v0.7.2
+The Electron Correlation workspace adds PySCF-backed post-Hartree–Fock methods using supported single-determinant references.
 
-The Electron Correlation workspace adds live PySCF calculations using supported single-determinant references:
+| Method | Family | Key property |
+|---|---|---|
+| **RMP2** | Restricted second-order Møller–Plesset perturbation theory | Perturbative and non-variational |
+| **UMP2** | Unrestricted MP2 | Unrestricted reference; spin diagnostics remain relevant |
+| **ROMP2** | Restricted-open-shell MP2 | Open-shell perturbative correlation |
+| **RCISD** | Restricted singles-and-doubles CI | Variational in the selected space, but not size-extensive |
+| **UCISD** | Unrestricted singles-and-doubles CI | Unrestricted determinant-space treatment |
+| **FCI** | Full configuration interaction | Exact only within the selected finite orbital and determinant space |
+| **CASCI** | Complete-active-space CI | Exact diagonalization within the selected active space and chosen orbital basis |
 
-| Method | Reference / implementation |
-|---|---|
-| **RMP2** | Restricted second-order Møller–Plesset perturbation theory |
-| **UMP2** | Unrestricted second-order Møller–Plesset perturbation theory |
-| **ROMP2** | Restricted-open-shell MP2 |
-| **RCISD** | Restricted configuration interaction with singles and doubles |
-| **UCISD** | Unrestricted configuration interaction with singles and doubles |
-| **FCI / CASCI** | Direct full CI and bounded complete-active-space CI |
+The workflow includes basis and frozen-core selection, resource preflight estimates, bounded determinant-space execution, supported multi-root options, spin diagnostics, and matched-method comparisons.
 
-The workflow includes basis and frozen-core selection, determinant/amplitude preflight estimates, bounded resource limits, multi-root options where supported, spin diagnostics, and matched cross-method comparisons.
+The implementation enforces important reference boundaries. In particular, the spherical-average fractional-occupation atomic HF ensemble is not silently accepted as a conventional single-determinant MP2/CISD/FCI reference.
 
-The implementation explicitly distinguishes method properties: MP2 is perturbative and non-variational; CISD is variational but not size-extensive; FCI is exact only within the selected finite orbital space and configuration sector.
+---
 
-**Important method boundary:** determinant-based MP2, CISD, and FCI results are not automatically LS-term-resolved. The Electron Correlation workspace reports this distinction; use Atomic Terms & CI for the implemented \(L^2\), \(S^2\), and parity-resolved workflow.
+## Scientific boundaries
 
-## Visualization and application architecture
+Scientific claims in ATOMS are tied to the implemented Hamiltonian, basis, solver, and configuration space. The following capabilities are **not implemented in `v0.7.2`** and must not be inferred from similarly named features:
 
-The application combines a React/TypeScript interface with a Three.js/WebGL2 renderer and a separate scientific execution layer.
+- Self-consistent MCHF or CASSCF radial-orbital optimization.
+- Coupled-cluster methods such as CCSD, CCSD(T), or EOM-CCSD.
+- Multi-reference perturbation methods such as NEVPT2 or CASPT2.
+- General multi-electron relativistic Dirac–Fock, MCDHF, or RCI calculations.
+- Multi-electron spin–orbit and Breit–Pauli fine-structure splitting.
+- General multi-electron optical transition and spectroscopy calculations.
+- QED corrections, Lamb shifts, and hyperfine-structure solvers.
+- General external-field Stark/Zeeman solvers.
+- Finite-nucleus numerical radial solvers and plasma/collision physics.
 
-- **3D rendering:** seeded Monte Carlo probability sampling, volumetric field visualization, Marching Tetrahedra isosurfaces, and 2D spatial slices.
-- **Off-main-thread computation:** Web Workers process sampling, visualization, and experiment tasks to reduce main-thread blocking.
-- **Scientific provider registry:** providers declare their supported systems and states before calculations are dispatched.
-- **Python computational bridge:** Express 5 exposes guarded local API routes and invokes the PySCF backends.
-- **Experiment persistence:** IndexedDB stores experiment definitions, execution records, results, and provenance; optional Firebase integration supports cloud-related features.
+Additional method-specific restrictions apply:
 
-### High-level calculation flow
+- Hydrogenic analytical solvers describe one-electron Coulomb systems.
+- Hartree–Fock results depend on the selected reference, basis, and convergence state.
+- Spherical-average atomic HF is an ensemble model, not a spin-pure determinant.
+- Fixed-orbital LS-CI does not perform orbital optimization.
+- Determinant-based MP2, CISD, and FCI results are not automatically LS-term-resolved.
+- MP2 is not variational; CISD is not size-extensive.
+- FCI is not an exact solution in an infinite basis: it is exact only within the selected finite orbital/configuration space.
+- Basis-set coverage and resource limits vary by element and method.
+
+For a detailed provider-by-provider account, see [Scientific Scope](docs/SCIENTIFIC_SCOPE.md), [Accuracy Matrix](docs/ACCURACY_MATRIX.md), and the method-specific documentation.
+
+## Coverage and reference data
+
+ATOMS represents the periodic-table domain through `Z = 1…118`, but scientific coverage must be read by observable and provider rather than inferred from the periodic table alone.
+
+The current coverage registry distinguishes evidence classes such as evaluated reference data, computed-and-validated results, basis-limited calculations, qualitative approximations, predictions, and unavailable data.
+
+| Data or method | Documented coverage | Interpretation |
+|---|---|---|
+| Atomic configurations, ground terms, and first ionization energies | NIST ASD-derived neutral-atom records through `Z = 108`, with unavailable/predicted distinctions explicitly represented | Reference-data coverage, not a claim that every entry is a live solver result |
+| Lobato et al. Dirac–Fock total radial density | `Z = 1…118` | Total spherical density; not a table of individual subshell orbitals or orbital energies |
+| Bundled PySCF HF radial-density datasets | Selected atoms: H, He, C, N, O, and Ne | Non-relativistic, basis-limited reference calculations |
+| Hydrogenic analytical states | One-electron Coulomb systems | Exact within the implemented analytical Hamiltonian and domain |
+| Slater-style browser model | Qualitative subshell estimates over its declared domain | Approximation; not a correlated many-electron calculation |
+
+The full element-by-element table, evidence labels, and provider limitations are maintained in the [118-element Accuracy Matrix](docs/ACCURACY_MATRIX.md).
+
+## Validation and numerical evidence
+
+ATOMS separates software verification from scientific validation. A passing software test does not, by itself, establish physical accuracy outside the tested model and parameter domain.
+
+### Electron-correlation benchmarks — `v0.7.2`
+
+The dedicated [Electron Correlation Validation Report](docs/ELECTRON_CORRELATION_VALIDATION.md) records measured PySCF 2.15.1 results and independent checks.
+
+Selected documented benchmarks:
+
+| Case | Result | What it checks |
+|---|---:|---|
+| He / 6-31G | `FCI = -2.870162138818… Ha` | Agreement with an independently assembled `4 × 4` Slater-determinant Hamiltonian |
+| He / cc-pVDZ | `RCISD` and `FCI` correlation energies agree within `1 × 10⁻¹¹ Ha` | Two-electron singlet exactness of the singles-and-doubles space |
+| H / cc-pVDZ | Correlation energy is zero within `1 × 10⁻¹² Ha` for supported single-electron limits | One-electron limiting behavior |
+| Be / cc-pVDZ | `E(FCI) < E(RCISD) < E(HF)` | Variational ordering in the selected basis |
+| Ne / cc-pVDZ | FCI blocked before allocation at `4,008,004` determinants | Resource-safety guard |
+| He₂ / 100 Bohr | CISD size-consistency deviation: `+0.00012885 Ha` | Explicit demonstration of CISD non-size-extensivity |
+
+These are finite-basis computational benchmarks, not claims of agreement with the exact nonrelativistic infinite-basis atomic energy.
+
+### Previously verified software baseline — `v0.7.1`
+
+The [Scientific & Software Validation Report](docs/VALIDATION.md) records a verified `v0.7.1` baseline:
+
+| Check | Recorded result for `v0.7.1` |
+|---|---:|
+| TypeScript typecheck | 0 compilation errors |
+| C++17 native checks | 340 checks, 0 failures in Debug and Release |
+| Vitest | 141 / 141 tests across 18 files |
+| Playwright | 27 / 27 browser scenarios |
+| Production frontend build | Completed; `dist/index.html` reported at 2.12 MB |
+| Production server smoke check | HTTP 200 on the documented HF and LS capability routes and an LS-CI calculation |
+
+**Version qualification:** these aggregate suite counts are explicitly from the `v0.7.1` validation report. They are not presented as a fresh full-suite run against `v0.7.2`. The correlation-specific report separately documents the `v0.7.2` backend and benchmark checks.
+
+For detailed numerical tolerances, limiting cases, independent comparisons, and test scope, consult [Validation](docs/VALIDATION.md), [Electron Correlation Validation](docs/ELECTRON_CORRELATION_VALIDATION.md), [Atomic Term Validation](docs/ATOMIC_TERM_VALIDATION.md), and [Multi-Electron Validation](docs/MULTI_ELECTRON_VALIDATION.md).
+
+---
+
+## Software architecture
+
+ATOMS uses a layered architecture to keep physical models, numerical providers, experiment orchestration, rendering, and persistence from becoming one coupled subsystem.
+
+### System overview
 
 ~~~mermaid
-flowchart TD
-    A[React / TypeScript UI] --> B[Domain Models and Validation]
-    B --> C[Physics Provider Registry]
-    C --> D[Experiment Runner]
-    D --> E[Web Worker]
-    E --> F{Calculation Type}
-    F -->|Analytical one-electron| G[Schrodinger / Dirac Providers]
-    F -->|Hartree-Fock| H[Express API]
-    F -->|LS-Coupled CI| H
-    F -->|Electron Correlation| H
-    H --> I[Python Scientific Backend]
-    I --> J[PySCF / libcint / Basis Set Exchange]
-    G --> K[Typed Results]
-    J --> K
-    K --> L[Visualization and Analysis]
-    K --> M[IndexedDB Experiment Store]
+flowchart TB
+    U["User Interface<br/>React 19 · TypeScript"] --> D["Typed Atomic & Quantum Domain"]
+    D --> V["Validation & Provider Registry"]
+    V --> E["Experiment Definitions and Runner"]
+    E --> W["Worker / Execution Boundary"]
+    W --> Q{"Calculation family"}
+    Q --> S["Analytical Schrödinger / Dirac"]
+    Q --> A["Express API"]
+    A --> P["Python Scientific Backends"]
+    P --> H["PySCF · libcint · Basis Set Exchange"]
+    S --> R["Typed Scientific Results"]
+    H --> R
+    R --> X["3D / 2D Visualization and Analysis"]
+    R --> I["Experiment Store"]
+    I --> J["IndexedDB · JSON Bundles"]
 ~~~
 
-### Technology stack
+### Architectural responsibilities
+
+| Layer | Responsibility |
+|---|---|
+| **Presentation** | React workspaces, controls, plots, and scientific result inspection |
+| **Domain** | Atomic systems, isotopes, quantum states, units, and typed observables |
+| **Physics providers** | Solver selection, validity domains, analytical models, and numerical dispatch |
+| **Numerics and sampling** | Radial integration, angular algebra, probability sampling, isosurface extraction, and spatial slices |
+| **Experiment platform** | Versioned definitions, scheduling, execution lifecycle, cancellation, structured results, and provenance |
+| **Worker layer** | Off-main-thread sampling and experiment tasks where supported |
+| **Scientific backend** | Express API boundary and Python/PySCF calculations |
+| **Persistence** | IndexedDB experiment storage and schema-validated JSON bundles |
+| **Rendering** | Three.js/WebGL2 visualization, separate from the underlying physical model |
+
+### Computational execution
+
+The client-side analytical solvers and the Python-backed methods have different execution paths.
+
+- Analytical one-electron calculations are dispatched through the TypeScript physics-provider layer.
+- Sampling and supported visualization tasks can execute in Web Workers.
+- Hartree–Fock, LS-CI, and electron-correlation requests use the Express API and Python scientific backends.
+- Experiment records preserve definitions and execution/result metadata for inspection and replay.
+- Capability endpoints allow the client to discover whether a live backend is available.
+
+The rendering layer visualizes structured results; it is not the source of the physical calculation.
+
+## Technology stack
 
 | Layer | Technologies |
 |---|---|
 | Frontend | React 19, TypeScript 5.9, Vite 7 |
-| 3D graphics | Three.js 0.170, WebGL2 |
+| 3D rendering | Three.js 0.170, WebGL2 |
 | UI styling | Tailwind CSS 4 |
 | Application server | Node.js 22, Express 5 |
 | Scientific runtime | Python, PySCF 2.15.1, libcint |
-| Basis sets and numerical libraries | Basis Set Exchange 0.12, NumPy, SciPy, h5py |
-| Testing | Vitest, Playwright, C++17 native test suite |
+| Basis sets | Basis Set Exchange 0.12 |
+| Numerical libraries | NumPy, SciPy, h5py |
+| Testing | Vitest, Playwright, C++17 native checks |
 | Persistence | IndexedDB; optional Firebase integration |
-| Deployment | Multi-stage Docker image |
+| Packaging | Multi-stage Docker build |
+| Hosting integration | Hugging Face Space synchronization workflow; hosted application link above |
 
-## Installation and local execution
+---
 
-ATOMS has two execution modes. **Full Local Scientific Mode** enables the live Python/PySCF solvers. **Static / Viewer Mode** supports the client-side tools and bundled data, but cannot execute the live Python backends.
+## Quick start
 
 ### Requirements
 
-- Node.js **22 recommended**.
-- Python **3.10 or newer**.
-- A supported Linux, macOS, or Windows/WSL environment.
-- A modern browser with WebGL2 support for 3D visualization.
-- Native build tools for the C++17 test suite.
+For the full local scientific environment:
 
-### 1. Get the source
+- Node.js **22**.
+- Python **3.10 or newer**.
+- `pip` and Python virtual-environment support.
+- A modern browser with **WebGL2** support.
+- Native C++17 build tools for the native test suite.
+- A supported Linux, macOS, or Windows/WSL environment.
+
+### 1. Clone the repository
 
 ~~~bash
 git clone https://github.com/mtabedi1390-design/atoms_V0.5.git
@@ -226,40 +394,54 @@ npm install
 bash scripts/setup_python_backend.sh
 ~~~
 
-The setup script provisions an isolated Python environment and installs the pinned scientific dependencies, including PySCF and Basis Set Exchange. It also performs a small backend smoke test.
+The setup script provisions an isolated Python environment, installs the pinned scientific dependencies, and performs a backend smoke test.
 
-### 4. Start the full laboratory
+### 4. Start the integrated laboratory
 
 ~~~bash
 npm run dev
 ~~~
 
-Open **http://127.0.0.1:3000** in a WebGL2-capable browser.
+Open:
 
-The development server starts Express with Vite middleware. The Python-backed Hartree–Fock, LS-CI, and electron-correlation endpoints become available when the scientific environment is detected successfully.
+~~~text
+http://127.0.0.1:3000
+~~~
 
-### Static / Viewer Mode
+The development server runs Express with Vite middleware. Python-backed Hartree–Fock, LS-CI, and electron-correlation endpoints become available when the scientific environment is detected successfully.
 
-To build the frontend bundle:
+### Build the frontend
 
 ~~~bash
 npm run build
 npm run preview
 ~~~
 
-A static preview can run client-side analytical solvers, term enumeration, visualization, and bundled-data workflows. Live PySCF calculations require the Express server and Python backend; the application reports those capabilities as unavailable in static-only mode rather than generating placeholder results.
+A static frontend preview supports the client-side analytical, visualization, and bundled-data workflows. It does **not** provide live Python/PySCF calculations. Those require the Express server and scientific runtime.
 
-## Configuration
+---
 
-The server supports the following environment variables:
+## Execution modes
+
+| Mode | Available functionality | Requirement |
+|---|---|---|
+| **Full Local Scientific Mode** | Client-side analytical solvers, visualization, and live Python-backed HF, LS-CI, and correlation calculations | Node.js server plus configured Python scientific backend |
+| **Static / Viewer Mode** | Client-side analytical models, bundled data, visualization, and supported browser workflows | Built frontend and WebGL2-capable browser |
+| **Containerized Mode** | Production frontend, Express API, and isolated PySCF scientific runtime | Docker-compatible environment |
+
+When a Python backend is absent, live calculations should be reported as unavailable rather than replaced by fabricated or placeholder numerical results.
+
+## Configuration and API
+
+### Environment variables
 
 | Variable | Purpose | Default |
 |---|---|---|
-| **PORT** | HTTP server port | **3000** |
-| **ATOMS_HOST** | HTTP bind address | **127.0.0.1** |
-| **ATOMS_PYTHON** | Explicit Python executable for the scientific backends | Auto-detected local environment |
+| `PORT` | HTTP listening port | `3000` |
+| `ATOMS_HOST` | HTTP bind address | `127.0.0.1` |
+| `ATOMS_PYTHON` | Explicit Python executable for scientific backends | Runtime auto-detection |
 
-For a container or managed hosting environment, the server must bind to the externally reachable interface. The Dockerfile configures **ATOMS_HOST=0.0.0.0** and uses the platform-provided **PORT** when available.
+For containerized or managed hosting, the service must bind to the externally reachable interface. The Dockerfile configures `ATOMS_HOST=0.0.0.0` and uses the configured port.
 
 Example:
 
@@ -267,33 +449,37 @@ Example:
 ATOMS_HOST=0.0.0.0 PORT=3000 npm run dev
 ~~~
 
-## API surface
+### HTTP API
 
-The Express server exposes capability-discovery and calculation routes for each live scientific backend.
-
-| Backend | Capabilities | Calculation |
+| Backend | Capability discovery | Calculation |
 |---|---|---|
-| Hartree–Fock | **GET /api/hf/capabilities** | **POST /api/hf/calculate** |
-| LS-coupled CI | **GET /api/ls/capabilities** | **POST /api/ls/calculate** |
-| Electron correlation | **GET /api/correlation/capabilities** | **POST /api/correlation/calculate** |
+| Hartree–Fock | `GET /api/hf/capabilities` | `POST /api/hf/calculate` |
+| LS-coupled CI | `GET /api/ls/capabilities` | `POST /api/ls/calculate` |
+| Electron correlation | `GET /api/correlation/capabilities` | `POST /api/correlation/calculate` |
 
-Capability responses describe whether the relevant Python engine is available and which calculation features can be used. Calculation endpoints validate request payloads and protect the local execution boundary with Host/Origin checks. Cross-origin protection should not be removed or replaced with permissive wildcard CORS.
+Capability responses describe backend availability and supported features. Calculation endpoints validate request payloads and apply Host/Origin checks to the local computational boundary.
 
-## Validation and tests
+**Security note:** do not remove the Host/Origin validation or replace it with permissive wildcard CORS as a deployment workaround. Configure the deployment boundary deliberately.
 
-The repository includes TypeScript, numerical, native-core, backend, and browser-level test suites. Run the checks relevant to the code you change.
+See the [API Reference](docs/API_REFERENCE.md) for request schemas, response structures, and implementation details.
+
+---
+
+## Testing and verification
+
+Run the checks relevant to the code being changed.
 
 ~~~bash
 # TypeScript validation
 npm run typecheck
 
-# Lint/type validation (currently mapped to the TypeScript compiler)
+# The repository's lint script currently maps to TypeScript compilation
 npm run lint
 
-# C++17 native core tests (Debug and Release)
+# C++17 native checks (Debug and Release)
 npm run test:native
 
-# Vitest suite
+# Vitest unit and integration suite
 npm test
 
 # Production frontend build
@@ -303,106 +489,163 @@ npm run build
 npm run test:browser
 ~~~
 
-The scientific documentation records method-specific checks, limiting cases, energy identities, independent determinant-space comparisons, spin diagnostics, and reference comparisons. Test commands above are instructions to reproduce validation locally; they are not a claim that every command has been executed in every deployment environment.
+Additional project commands:
 
-## Scientific scope and known limitations
+~~~bash
+# Regenerate the atomic-data artifacts
+npm run data:build
 
-Scientific scope is deliberately explicit. The following capabilities are **not implemented in v0.7.2** and must not be inferred from similarly named workflows:
+# Regenerate the element-coverage matrix
+npm run data:matrix
 
-- Self-consistent MCHF or CASSCF radial-orbital optimization.
-- Coupled-cluster methods such as CCSD, CCSD(T), or EOM-CCSD.
-- Multi-reference perturbation methods such as NEVPT2 or CASPT2.
-- Multi-electron relativistic Dirac–Fock, MCDHF, or RCI calculations.
-- Multi-electron spin–orbit and Breit–Pauli fine-structure splitting.
-- Multi-electron optical transition and spectroscopy calculations.
-- QED corrections, Lamb shifts, hyperfine structure, and external-field Stark/Zeeman solvers.
-- Finite-nucleus numerical radial solvers and plasma/collision physics.
+# Export supported Hartree–Fock reference datasets
+npm run data:hf
 
-Other limits are solver-specific: basis-set coverage differs by element; LS-CI and determinant-CI have explicit system and resource ceilings; FCI is bounded by the selected determinant space. Consult the method documentation before interpreting a result outside a benchmarked domain.
+# Run the benchmark script
+npm run bench
+~~~
+
+A command listed here is a reproducible instruction, not a claim that it has been executed in the current environment. See the version-qualified validation reports for recorded results.
+
+---
+
+## Documentation map
+
+The repository contains dedicated scientific, software, and operational documentation. The most relevant entry points are grouped below.
+
+### Start here
+
+| Document | Purpose |
+|---|---|
+| [User Guide](docs/USER_GUIDE.md) | Workspaces, navigation, and execution modes |
+| [Architecture](docs/ARCHITECTURE.md) | Software layers, module map, and data flow |
+| [Scientific Scope](docs/SCIENTIFIC_SCOPE.md) | Implemented models and explicit exclusions |
+| [API Reference](docs/API_REFERENCE.md) | TypeScript domain and server API |
+| [Developer Guide](docs/DEVELOPER_GUIDE.md) | Local development and extension patterns |
+
+### Physics and numerical methods
+
+| Document | Purpose |
+|---|---|
+| [Schrödinger Engine](docs/SCHRODINGER_ENGINE.md) | Hydrogenic non-relativistic model |
+| [Dirac Engine](docs/DIRAC_ENGINE.md) | Relativistic one-electron model |
+| [Physics Models](docs/PHYSICS_MODELS.md) | Model definitions and validity boundaries |
+| [Quantum States](docs/QUANTUM_STATES.md) | State representation and quantum numbers |
+| [Units and Constants](docs/UNITS_AND_CONSTANTS.md) | Units, constants, and conversions |
+| [Transitions](docs/TRANSITIONS.md) | One-electron transition theory |
+| [Spectroscopy](docs/SPECTROSCOPY.md) | Discrete spectral-series implementation |
+| [Orbitals and Density](docs/ORBITALS_AND_DENSITY.md) | Orbital and density representations |
+| [Basis Sets](docs/BASIS_SETS.md) | Basis-set support and limitations |
+| [SCF Convergence](docs/SCF_CONVERGENCE.md) | Hartree–Fock convergence behavior |
+| [Multi-Electron Hartree–Fock](docs/MULTI_ELECTRON_HARTREE_FOCK.md) | HF reference models and implementation |
+| [Atomic Term Structure](docs/ATOMIC_TERM_STRUCTURE.md) | LS terms and angular-momentum structure |
+| [CSF Generation](docs/CSF_GENERATION_AND_ANGULAR_MOMENTUM.md) | Configuration-state functions and coupling |
+| [Fixed-Orbital LS-CI](docs/LS_COUPLED_CI.md) | LS-coupled CI implementation and resource limits |
+| [Electron Correlation Methods](docs/ELECTRON_CORRELATION_METHODS.md) | MP2, CISD, FCI, and CASCI |
+| [Electron Correlation User Guide](docs/ELECTRON_CORRELATION_USER_GUIDE.md) | Correlation workspace usage |
+
+### Evidence, data, and audits
+
+| Document | Purpose |
+|---|---|
+| [Accuracy Matrix](docs/ACCURACY_MATRIX.md) | Element-by-element coverage and evidence classes |
+| [Scientific Validation](docs/VALIDATION.md) | Verified `v0.7.1` software and scientific baseline |
+| [Electron Correlation Validation](docs/ELECTRON_CORRELATION_VALIDATION.md) | Measured `v0.7.2` correlation benchmarks |
+| [Atomic Term Validation](docs/ATOMIC_TERM_VALIDATION.md) | LS-CI and term-structure validation |
+| [Multi-Electron Validation](docs/MULTI_ELECTRON_VALIDATION.md) | Hartree–Fock cross-checks |
+| [Data Provenance](docs/DATA_PROVENANCE.md) | Upstream sources, dataset scope, and provenance |
+| [Data Registry](docs/DATA.md) | Bundled datasets and their use |
+| [Verification](docs/VERIFICATION.md) | Verification notes and procedures |
+| [Repository Audit](docs/REPOSITORY_AUDIT.md) | Repository-level audit material |
+| [Architecture Decisions](docs/ARCHITECTURE_DECISIONS.md) | Recorded architectural decisions |
+| [Changelog](CHANGELOG.md) | Version history and implementation record |
+
+---
+
+## Repository structure
+
+~~~text
+.
+├── .github/
+│   └── workflows/            # Hugging Face Space synchronization
+├── data/                     # Bundled scientific data and source snapshots
+├── docs/                     # Scientific, software, validation, and audit docs
+│   └── assets/               # Project identity artwork
+├── native/                   # C++17 numerical core
+├── science/                  # Python scientific backends and requirements
+├── scripts/                  # Setup, data generation, benchmarks, and tests
+├── src/
+│   ├── app/                  # Laboratory orchestration
+│   ├── components/           # Workspaces and UI components
+│   ├── data/                 # Atomic datasets and reference snapshots
+│   ├── domain/               # Atomic systems, quantum states, and units
+│   ├── experiments/          # Experiment lifecycle and persistence
+│   ├── firebase/              # Optional cloud integration
+│   ├── numerics/              # Numerical algorithms and isosurface extraction
+│   ├── physics/               # Solvers, providers, transitions, spectroscopy
+│   ├── render/                # Three.js rendering
+│   ├── sampling/              # Probability and spatial sampling
+│   ├── science/               # Scientific provider and coverage integration
+│   ├── state/                 # Application state
+│   ├── utils/                 # Shared utilities
+│   └── workers/               # Background computation workers
+├── tests/
+│   └── browser/               # Playwright end-to-end scenarios
+├── server.ts                  # Express API and Python process boundary
+├── Dockerfile                 # Multi-stage production container
+├── package.json               # Scripts and JavaScript dependencies
+└── CHANGELOG.md               # Version history
+~~~
+
+---
 
 ## Data provenance and scientific references
 
-ATOMS uses a combination of analytical models, numerical calculations, and curated reference datasets. The repository documentation describes provenance, coverage, and method limits for each data source.
+ATOMS combines analytical models, numerical calculations, and curated reference datasets. The source, transformation, coverage, and limitations of each dataset should be inspected before interpreting a value as a benchmark.
 
-- [NIST Atomic Spectra Database](https://physics.nist.gov/asd/) — evaluated atomic energy levels, configurations, and spectral reference data.
+Principal external references and dependencies include:
+
+- [NIST Atomic Spectra Database](https://physics.nist.gov/asd/) — evaluated atomic energy levels, configurations, and ionization reference data.
 - [NIST Fundamental Physical Constants](https://physics.nist.gov/cuu/Constants/) — physical-constant reference.
+- [CODATA](https://physics.nist.gov/cuu/Constants/) — reference constants used in the documented unit and physical models.
 - [Basis Set Exchange](https://www.basissetexchange.org/) — basis-set definitions used by the PySCF workflows.
 - [PySCF](https://pyscf.org/) — electronic-structure computation framework.
 - [CIAAW](https://ciaaw.org/atomic-weights.htm) — standard atomic weights.
 - [Three.js](https://threejs.org/) — 3D rendering framework.
 
-See [Data Provenance](docs/DATA_PROVENANCE.md), [Scientific Scope](docs/SCIENTIFIC_SCOPE.md), and the [118-element Accuracy Matrix](docs/ACCURACY_MATRIX.md) before treating a displayed value as a benchmarked result.
+The repository includes pinned source snapshots and provenance notes for selected datasets. See [Data Provenance](docs/DATA_PROVENANCE.md) and [Data Registry](docs/DATA.md).
 
-## Documentation
+## Development and contributions
 
-| Document | Description |
-|---|---|
-| [User Guide](docs/USER_GUIDE.md) | Workspace walkthrough and application modes |
-| [Architecture](docs/ARCHITECTURE.md) | Software layers, computation flow, and module map |
-| [Scientific Scope](docs/SCIENTIFIC_SCOPE.md) | Implemented physics and explicit method boundaries |
-| [API Reference](docs/API_REFERENCE.md) | Backend endpoint and request/response reference |
-| [Developer Guide](docs/DEVELOPER_GUIDE.md) | Local development, backend setup, and extension patterns |
-| [Data Provenance](docs/DATA_PROVENANCE.md) | Sources, dataset provenance, and limitations |
-| [Accuracy Matrix](docs/ACCURACY_MATRIX.md) | Element coverage and evidence classification |
-| [Validation](docs/VALIDATION.md) | Numerical and software validation overview |
-| [Electron Correlation Methods](docs/ELECTRON_CORRELATION_METHODS.md) | MP2, CISD, FCI, and CASCI method notes |
-| [Electron Correlation Validation](docs/ELECTRON_CORRELATION_VALIDATION.md) | Reference cases and measured numerical checks |
-| [Atomic LS-CI](docs/LS_COUPLED_CI.md) | Fixed-orbital LS-coupled configuration interaction |
+Contributions are welcome in the form of reproducible bug reports, scientific corrections, tests, documentation improvements, and focused pull requests.
 
-## Repository layout
+For changes to a scientific method, include:
 
-~~~text
-.
-├── src/
-│   ├── app/                 # Application state and laboratory orchestration
-│   ├── components/          # Workspaces and UI components
-│   ├── data/                # Atomic datasets and reference snapshots
-│   ├── domain/              # Typed atomic systems, states, and observables
-│   ├── experiments/         # Experiment lifecycle, validation, and persistence
-│   ├── numerics/            # Numerical methods and isosurface extraction
-│   ├── physics/             # Solvers, providers, transitions, and spectroscopy
-│   ├── render/              # Three.js rendering
-│   ├── sampling/             # Probability and spatial sampling
-│   └── workers/             # Background computation workers
-├── science/
-│   ├── hf_backend.py
-│   ├── ls_ci_backend.py
-│   ├── correlation_backend.py
-│   └── requirements.txt
-├── scripts/                 # Setup, data generation, and native tests
-├── tests/                   # Browser and integration tests
-├── docs/                    # Scientific, architecture, and user documentation
-├── server.ts                # Express API and Python process boundary
-├── Dockerfile               # Multi-stage production container
-└── package.json
-~~~
+1. **Physical model:** Hamiltonian, assumptions, and validity domain.
+2. **Numerical method:** algorithm, basis, grid, quadrature, and solver settings as applicable.
+3. **Evidence:** an independent reference, analytical limit, convergence study, invariant, or cross-method comparison.
+4. **Failure behavior:** tests for unsupported inputs, resource limits, and non-converged calculations.
+5. **Provenance:** source and version information for external data.
+6. **Documentation:** explicit approximations and known limitations.
 
-## Contributing
+For software changes, preserve the separation between domain models, physics providers, experiment orchestration, rendering, and persistence. Avoid introducing UI dependencies into the core physical-model layer.
 
-Issues, reproducible bug reports, scientific corrections, and pull requests are welcome.
-
-For scientific changes, please include:
-
-1. The physical model and validity domain.
-2. The numerical method, basis, and relevant solver settings.
-3. An independent reference, limiting case, convergence check, or analytical identity.
-4. Tests that cover both valid inputs and unsupported-domain rejection.
-5. Documentation of approximations and known limitations.
-
-Please avoid presenting a method as more general, more accurate, or more physically complete than its implemented Hamiltonian and numerical space justify.
+Scientific pull requests should not describe a method as more general, more accurate, or more physically complete than its implemented Hamiltonian and computational space justify.
 
 ## License
 
-A root-level project license file is not currently present in this repository. Do not assume that the repository contents are licensed for reuse or redistribution until a project license is explicitly added. Third-party libraries and bundled datasets remain subject to their own terms.
+A root-level project license file is not currently present in this repository. **Do not assume that the repository contents are licensed for reuse, modification, or redistribution.** A license must be added explicitly by the project owner. Third-party dependencies and bundled datasets remain subject to their own terms.
 
 ---
 
 <div align="center">
 
-**ATOMS — Atomic Physics Laboratory**
+### ATOMS — Computational Atomic Physics Laboratory
 
-*From quantum states to many-electron structure.*
+*Quantum states. Atomic structure. Numerical evidence.*
 
-[Repository](https://github.com/mtabedi1390-design/atoms_V0.5) · [Hosted application](https://atoms-atomic-physics-lab.onrender.com/)
+[Launch application](https://atoms-atomic-physics-lab.onrender.com/) ·
+[Explore source](https://github.com/mtabedi1390-design/atoms_V0.5) ·
+[Read the documentation](docs/)
 
 </div>
