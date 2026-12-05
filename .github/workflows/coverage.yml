@@ -21,7 +21,7 @@ jobs:
       - name: Install matching Vitest coverage provider
         run: npm install --no-save --no-audit --no-fund @vitest/coverage-v8@2.1.9
       - name: Run coverage
-        run: npx vitest run --coverage.enabled --coverage.reporter=text --coverage.reporter=lcov
+        run: npx vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov
       - name: Upload LCOV report
         if: always()
         uses: actions/upload-artifact@v4
