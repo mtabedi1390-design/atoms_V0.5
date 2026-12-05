@@ -61,7 +61,7 @@ nav:
       - Verification history: VERIFICATION.md
       - Reproducibility: REPRODUCIBILITY.md
       - Benchmarking protocol: BENCHMARKING.md
-      - Roadmap: ../ROADMAP.md
+      - Roadmap: ROADMAP.md
       - Documentation governance: DOCUMENTATION_GOVERNANCE.md
       - Visual assets: VISUAL_ASSETS.md
       - Citation and DOI: RELEASE_CITATION.md
