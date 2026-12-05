@@ -23,12 +23,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install Python scientific backend
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r science/requirements.txt
       - name: Typecheck
         run: npm run typecheck
       - name: Unit and integration tests
+        env:
+          ATOMS_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: npm test
       - name: Production build
         run: npm run build
