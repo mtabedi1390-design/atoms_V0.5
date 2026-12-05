@@ -708,7 +708,7 @@ export default function App() {
           />
         </aside>
         <main className="relative min-w-0 flex-1 bg-black">
-          <div className="absolute right-2 top-2 z-20 flex gap-1 lg:hidden">
+          <div className={cn("absolute right-2 top-2 z-20 flex gap-1 lg:hidden", showcaseMode && "hidden")}>
             <button onClick={() => setMobilePanel(mobilePanel === "controls" ? null : "controls")} className="rounded-sm border border-zinc-700 bg-zinc-950/90 px-2 py-1 text-[11px] text-zinc-200">Controls</button>
             <button onClick={() => setMobilePanel(mobilePanel === "analysis" ? null : "analysis")} className="rounded-sm border border-zinc-700 bg-zinc-950/90 px-2 py-1 text-[11px] text-zinc-200">Analysis</button>
           </div>
