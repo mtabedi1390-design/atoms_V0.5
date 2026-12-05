@@ -583,16 +583,11 @@ The repository contains dedicated scientific, software, and operational document
 │   ├── workflows/            # Quality gates, coverage, docs, SBOM, and HF synchronization
 │   └── dependabot.yml        # Automated dependency update proposals
 ├── data/                     # Bundled scientific data and source snapshots
-├── docs/                     # Scientific, software, validation, and audit docs
-├── schemas/                  # Proposed machine-readable calculation provenance schemas
-├── mkdocs.yml                # Documentation portal configuration
-├── CONTRIBUTING.md           # Contribution and scientific review requirements
-├── CODE_OF_CONDUCT.md        # Community standards
-├── SECURITY.md               # Vulnerability reporting policy
-├── SUPPORT.md                # Support and issue-reporting guidance
-├── ROADMAP.md                # Supported scope and research directions
-│   └── assets/               # Project identity artwork
+├── docs/
+│   ├── assets/               # Project identity artwork and visual assets
+│   └── ...                   # Scientific, software, validation, and governance documents
 ├── native/                   # C++17 numerical core
+├── schemas/                  # Proposed machine-readable calculation provenance schemas
 ├── science/                  # Python scientific backends and requirements
 ├── scripts/                  # Setup, data generation, benchmarks, and tests
 ├── src/
@@ -601,9 +596,9 @@ The repository contains dedicated scientific, software, and operational document
 │   ├── data/                 # Atomic datasets and reference snapshots
 │   ├── domain/               # Atomic systems, quantum states, and units
 │   ├── experiments/          # Experiment lifecycle and persistence
-│   ├── firebase/              # Optional cloud integration
+│   ├── firebase/             # Optional cloud integration
 │   ├── numerics/              # Numerical algorithms and isosurface extraction
-│   ├── physics/               # Solvers, providers, transitions, spectroscopy
+│   ├── physics/              # Solvers, providers, transitions, spectroscopy
 │   ├── render/                # Three.js rendering
 │   ├── sampling/              # Probability and spatial sampling
 │   ├── science/               # Scientific provider and coverage integration
@@ -612,9 +607,17 @@ The repository contains dedicated scientific, software, and operational document
 │   └── workers/               # Background computation workers
 ├── tests/
 │   └── browser/               # Playwright end-to-end scenarios
-├── server.ts                  # Express API and Python process boundary
-├── Dockerfile                 # Multi-stage production container
-├── package.json               # Scripts and JavaScript dependencies
+├── CITATION.cff              # Software citation metadata and ORCID
+├── CODE_OF_CONDUCT.md        # Community standards
+├── CONTRIBUTING.md           # Contribution and scientific review requirements
+├── Dockerfile                # Multi-stage production container
+├── LICENSE                   # Apache License 2.0
+├── mkdocs.yml                # Documentation portal configuration
+├── ROADMAP.md                # Supported scope and research directions
+├── SECURITY.md               # Vulnerability reporting policy
+├── SUPPORT.md                # Support and issue-reporting guidance
+├── server.ts                 # Express API and Python process boundary
+├── package.json              # Scripts and JavaScript dependencies
 └── CHANGELOG.md               # Version history
 ~~~
 
