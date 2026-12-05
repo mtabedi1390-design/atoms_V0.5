@@ -75,43 +75,6 @@ export default function App() {
   const [electrons, setElectrons] = useState<number | null>(null);
   const [tab, setTab] = useState<"radial" | "energy" | "inspector">("radial");
   const [mobilePanel, setMobilePanel] = useState<"controls" | "analysis" | null>(null);
-  const [showcaseMode, setShowcaseMode] = useState(
-    () => new URLSearchParams(window.location.search).get("showcase") === "1",
-  );
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  const toggleShowcase = useCallback(async () => {
-    const next = !showcaseMode;
-    setShowcaseMode(next);
-    if (next) {
-      try {
-        await document.documentElement.requestFullscreen?.();
-      } catch {
-        // CSS showcase mode remains available when fullscreen is denied.
-      }
-    } else if (document.fullscreenElement) {
-      try {
-        await document.exitFullscreen();
-      } catch {
-        // The layout still exits showcase mode if the browser blocks this.
-      }
-    }
-  }, [showcaseMode]);
-
-  useEffect(() => {
-    const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener("fullscreenchange", syncFullscreen);
-    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
-  }, []);
-
-  useEffect(() => {
-    if (!showcaseMode) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !document.fullscreenElement) setShowcaseMode(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [showcaseMode]);
   const lowFpsSince = useRef<number | null>(null);
   const lastParams = useRef(new Map<string, string>());
   const framedExtent = useRef(0);
@@ -651,8 +614,8 @@ export default function App() {
   const activeExecCount = lab.executions.filter((e) => e.status === "queued" || e.status === "running").length;
 
   return (
-    <div data-showcase={showcaseMode ? "true" : "false"} className={cn("relative flex h-screen w-screen flex-col overflow-hidden bg-black text-zinc-200", showcaseMode && "atoms-showcase")} style={{ fontFamily: "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" }}>
-      {!showcaseMode && <TelemetryBar
+    <div className="flex h-screen w-screen flex-col overflow-hidden bg-black text-zinc-200" style={{ fontFamily: "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" }}>
+      <TelemetryBar
         element={element}
         sub={sub}
         m={state.m}
@@ -667,34 +630,17 @@ export default function App() {
         sampleMs={sampleMs}
         progress={progress}
         workerError={workerError}
-      />}
+      />
 
-      {!showcaseMode && <WorkspaceNav
+      <WorkspaceNav
         active={lab.config.workspace}
         onSelect={(workspace) => lab.patchConfig({ workspace })}
         activeCount={activeExecCount}
-      />}
-
-      <div className={cn("pointer-events-none fixed right-3 z-[100] flex items-center gap-2", showcaseMode ? "top-3" : "bottom-3")}>
-        {showcaseMode && (
-          <span className="hidden rounded-full border border-amber-400/25 bg-black/70 px-3 py-1.5 font-mono text-[10px] tracking-[0.22em] text-amber-200/80 backdrop-blur-md sm:inline">
-            ATOMS · PRESENTATION
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={() => void toggleShowcase()}
-          className="pointer-events-auto rounded-full border border-amber-400/40 bg-zinc-950/85 px-3 py-2 text-[11px] font-semibold tracking-wide text-amber-100 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl transition hover:border-amber-300 hover:bg-amber-950/80"
-          aria-pressed={showcaseMode}
-          title={showcaseMode ? "Exit presentation mode (Esc)" : "Enter presentation mode"}
-        >
-          {showcaseMode ? (isFullscreen ? "Exit presentation" : "Exit showcase") : "Presentation mode"}
-        </button>
-      </div>
+      />
 
       {/* Workbench keeps its live WebGL2 canvas mounted without losing scene state across workspace switches */}
       <div className={lab.config.workspace === "workbench" ? "flex min-h-0 flex-1" : "hidden"}>
-        <aside className={cn("w-[340px] shrink-0 border-r border-zinc-800 bg-zinc-950 lg:block", showcaseMode ? "hidden" : mobilePanel === "controls" ? "fixed inset-y-20 left-0 z-20 block w-[88vw] max-w-[340px]" : "hidden")}>
+        <aside className={cn("w-[340px] shrink-0 border-r border-zinc-800 bg-zinc-950 lg:block", mobilePanel === "controls" ? "fixed inset-y-20 left-0 z-20 block w-[88vw] max-w-[340px]" : "hidden")}>
           <ControlRail
             state={state}
             element={element}
@@ -708,7 +654,7 @@ export default function App() {
           />
         </aside>
         <main className="relative min-w-0 flex-1 bg-black">
-          <div className={cn("absolute right-2 top-2 z-20 flex gap-1 lg:hidden", showcaseMode && "hidden")}>
+          <div className="absolute right-2 top-2 z-20 flex gap-1 lg:hidden">
             <button onClick={() => setMobilePanel(mobilePanel === "controls" ? null : "controls")} className="rounded-sm border border-zinc-700 bg-zinc-950/90 px-2 py-1 text-[11px] text-zinc-200">Controls</button>
             <button onClick={() => setMobilePanel(mobilePanel === "analysis" ? null : "analysis")} className="rounded-sm border border-zinc-700 bg-zinc-950/90 px-2 py-1 text-[11px] text-zinc-200">Analysis</button>
           </div>
@@ -759,7 +705,7 @@ export default function App() {
             {state.showCurrent && !currentNote && !hfOverlayActive && <span className="text-emerald-300">green segments: probability-current density j ∝ m|ψ|²/(r sinθ) φ̂ (azimuthal circulation about z)</span>}
           </div>
         </main>
-        <aside className={cn("w-[360px] shrink-0 flex-col border-l border-zinc-800 bg-zinc-950 lg:flex", showcaseMode ? "hidden" : mobilePanel === "analysis" ? "fixed inset-y-20 right-0 z-20 flex w-[92vw] max-w-[360px]" : "hidden")}>
+        <aside className={cn("w-[360px] shrink-0 flex-col border-l border-zinc-800 bg-zinc-950 lg:flex", mobilePanel === "analysis" ? "fixed inset-y-20 right-0 z-20 flex w-[92vw] max-w-[360px]" : "hidden")}>
           <div className="flex border-b border-zinc-800 text-[11px]">
             {(["radial", "energy", "inspector"] as const).map((t) => (
               <button key={t} onClick={() => setTab(t)} className={`flex-1 py-1.5 uppercase tracking-wider ${tab === t ? "bg-zinc-800 text-zinc-100" : "text-zinc-500 hover:text-zinc-300"}`}>
