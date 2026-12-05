@@ -65,3 +65,5 @@ nav:
       - Documentation governance: DOCUMENTATION_GOVERNANCE.md
       - Visual assets: VISUAL_ASSETS.md
       - Citation and DOI: RELEASE_CITATION.md
+      - CI and release operations: CI_AND_RELEASE.md
+      - Release checklist: RELEASE_CHECKLIST.md
